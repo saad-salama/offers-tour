@@ -283,6 +283,17 @@ tr.x td:last-child{text-decoration:none}
 .fb b{font-size:9.5px!important}
 .role{font-size:14px!important;padding:6px 16px 6px 6px!important}
 .role .av{width:32px;height:32px;font-size:14px}
+.spw{position:absolute;left:24px;bottom:24px;width:560px;z-index:12;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:up .6s var(--ease) both}
+.spw .bar{height:34px}.spw .url{width:60%;font-size:11.5px;padding:3px 0}
+.spb{padding:14px 18px 12px;font-size:12.5px}
+.sphd{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.mw{width:22px;height:22px;border-radius:4px;background:#2e7d32;color:#fff;font-size:9px;display:grid;place-items:center}
+.crumb{color:var(--mut);margin:8px 0 10px;font-size:13px}.crumb b{color:var(--ink)}
+.spr{display:grid;grid-template-columns:1fr 110px 80px;gap:10px;padding:7px 4px;border-top:1px solid #f0f0f0;align-items:center}
+.spr span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spr.hd{color:var(--mut);font-size:11.5px;border-top:0}
+.spr.new{animation:newrow 2.2s .5s var(--ease) both;border-radius:8px}
+@keyframes newrow{0%{opacity:0;transform:translateY(-8px);background:#e8f8ee}30%{opacity:1;transform:none;background:#e8f8ee}100%{background:#f3fbf5}}
 </style>
 </head>
 <body>
@@ -410,7 +421,7 @@ const S=[
   const rows=[...IT.map(i=>[i.no,i.en,i.price+' / '+i.old,i.img?'<span class="chip ok">Ready</span>':'<span class="chip wa">No image</span>','']),['2313361','Tefal Frypan 28cm','89 / 69','<span class="chip er">New price above old · excluded</span>','x']];
   $('#tbl').innerHTML=`<table><tr><th>Item No.</th><th>Product</th><th>New / Old</th><th>Check</th></tr>${rows.map((r,i)=>`<tr class="a ${r[4]}" style="animation-delay:${i*70}ms"><td class="num">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>`;
   await a.wait(700);
-  $('#more').innerHTML=`<div class="fgrid a" style="grid-template-columns:1fr 1.4fr 1.4fr;margin-top:16px"><div class="fld"><label>Deadline</label><div class="inp">22 Nov</div></div><div class="fld"><label>Production folder</label><div class="inp">SharePoint / Offers / 11</div></div><div class="fld"><label>Review deck</label><div class="inp">Review / 11.pptx</div></div></div><div style="margin-top:18px"><button class="btn" id="send">Send to Yousef</button></div>`;
+  $('#more').innerHTML=`<div class="fgrid a" style="grid-template-columns:1fr 1.4fr 1.4fr;margin-top:16px"><div class="fld"><label>Deadline</label><div class="inp">22 Nov</div></div><div class="fld"><label>Production folder · SharePoint link</label><div class="inp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🔗 Spotlight Files / 2026 / Tactics / Nov / Al Warqa</div></div><div class="fld"><label>Review deck</label><div class="inp">Review / 11.pptx</div></div></div><div style="margin-top:18px"><button class="btn" id="send">Send to Yousef</button></div>`;
   await a.click('#send','Click <b>Send to Yousef</b>');
   $('#send').textContent='Sending…';await a.wait(700);$('#send').textContent='Sent to Yousef ✓';$('#send').classList.add('green');
   a.done();
@@ -422,7 +433,7 @@ const S=[
   st.innerHTML=webWin('offers.app/inbox',`<div class="h2">Inbox</div><div class="muted">1 new campaign</div><div id="cc"></div>`);
   await a.wait(500);notif('Offers','<b>New campaign:</b> 3 Days Campaign · 24 to 27 Nov · 5 products · due 22 Nov');
   await a.wait(1600);
-  $('#cc').innerHTML=`<div class="card a" style="margin-top:18px"><div style="display:flex;justify-content:space-between"><b>11 · 3 Days Campaign · 24 to 27 Nov</b><span class="chip wa">Needs a designer</span></div><div class="muted" style="margin-top:3px">5 products · 3 Days Price Drop · due 22 Nov</div><div class="links"><span class="lk">📁 SharePoint / Offers / 11</span><span class="lk">📊 Review / 11.pptx</span></div></div>
+  $('#cc').innerHTML=`<div class="card a" style="margin-top:18px"><div style="display:flex;justify-content:space-between"><b>11 · 3 Days Campaign · 24 to 27 Nov</b><span class="chip wa">Needs a designer</span></div><div class="muted" style="margin-top:3px">5 products · 3 Days Price Drop · due 22 Nov</div><div class="links"><span class="lk">📁 SharePoint · Spotlight Files / … / Nov / Al Warqa</span><span class="lk">📊 Review / 11.pptx</span></div></div>
   <div class="muted a" style="margin-top:20px;animation-delay:.15s">Choose a designer</div>
   <div class="dgrid">${DS.map((d,i)=>`<div class="dc a" id="dc${i}" style="animation-delay:${200+i*70}ms"><div class="av" style="background:${d[1]}">${d[0][0]}</div><div><b>${d[0]}</b><div class="muted">${d[3]}</div><div class="load"><i style="width:${d[2]*30}%"></i></div></div></div>`).join('')}</div>
   <div style="margin-top:20px"><button class="btn" id="asg" disabled>Assign</button></div>`;
@@ -538,20 +549,26 @@ const S=[
   $('#wb').insertAdjacentHTML('beforeend',`<div class="bigok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>Approved<span>Yousef and Saad have been notified</span></div>`);
   a.done();
  }},
-{role:'designer',title:'Into production.',sub:'Saad exports the print PDF. It uploads to the production folder and the campaign is archived.',
- bul:['Export and upload in one click','Lands in the right SharePoint folder','The dashboard counts it as done'],
+{role:'designer',title:'Into production.',sub:'Saad exports the print PDF. It goes straight into the SharePoint folder from the campaign link, using his own SharePoint access.',
+ bul:['Uploads only to the folder in the campaign’s link, nowhere else','Uses the designer’s own Majid Al Futtaim SharePoint access','One clear file name, every time'],
  async run(st,a){
-  const L=items(AFTER_IMG);
-  st.innerHTML=aiWin(canvas(L,i=>({big:i.id==='b'})),camp('Approved','<button class="pbtn" id="ex">Export PDF and upload</button><div class="steps2" id="s2"></div>')+abList(L));
+  const L=items(AFTER_IMG);const FN='2026-11-24_AlWarqa_3Days_Camp11.pdf';
+  st.innerHTML=aiWin(canvas(L,i=>({big:i.id==='b'})),camp('Approved','<div class="m" style="margin-top:8px">📁 Spotlight Files / 2026 / Tactics / Nov / <b style="color:#e5e5e5">Al Warqa</b></div><button class="pbtn" id="ex">Export PDF and upload</button><div class="steps2" id="s2"></div>')+abList(L));
   await a.wait(400);notif('Offers','<b>Approved by management.</b> 3 Days Campaign is ready for production.');
   await a.wait(1400);$('#nf').classList.add('gone');
   await a.click('#ex','Click <b>Export PDF and upload</b>');
   $('#ex').disabled=true;
-  const C=['PDF exported · 5 pages','Uploaded to SharePoint / Offers / 11','Campaign archived'];
+  const C=['PDF exported · 5 pages','Signed in as Saad · Majid Al Futtaim','Uploaded to Al Warqa folder','Campaign archived'];
   $('#s2').innerHTML=C.map((c,i)=>`<div class="ck" id="e${i}"><span class="tick"></span>${c}</div>`).join('');
-  for(let i=0;i<C.length;i++){await a.wait(650);$('#e'+i).classList.add('on')}
-  await a.wait(500);$('#ctag').textContent='Done';
-  st.insertAdjacentHTML('beforeend',`<div class="fin"><div style="font-size:54px" class="pop">🎉</div><h3>Campaign complete.</h3><div class="muted" style="font-size:15px">From sheet to production, tracked at every step.</div><div class="tl">${['owner','yousef','designer','yousef','mgmt','designer'].map((k,i)=>`${i?'<span class="arrow">→</span>':''}<div class="av pop" style="background:${ROLES[k].c};animation-delay:${300+i*120}ms">${ROLES[k].i}</div>`).join('')}</div></div>`);
+  for(let i=0;i<3;i++){await a.wait(650);$('#e'+i).classList.add('on')}
+  st.insertAdjacentHTML('beforeend',`<div class="spw"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">majidalfuttaim.sharepoint.com</span></div><div class="spb"><div class="sphd"><span class="mw">MW</span>MARCOM - HM &amp; SM Offline</div><div class="crumb">Spotlight Files › 2026 › Tactics › Nov › <b>Al Warqa</b></div>
+   <div class="spr hd"><span>Name</span><span>Modified by</span><span>Modified</span></div>
+   <div class="spr new"><span>📄 <b>${FN}</b></span><span>Saad</span><span>Just now</span></div>
+   <div class="spr"><span>📄 DEAL__CG_04_10_DEC_.pdf</span><span>designer02</span><span>Tuesday</span></div>
+   <div class="spr"><span>📄 27 Nov - Al Warqa First Week Pr….pdf</span><span>Pascale Said</span><span>Nov 25</span></div></div></div>`);
+  await a.wait(2600);$('#e3').classList.add('on');$('#ctag').textContent='Done';
+  await a.wait(900);
+  st.insertAdjacentHTML('beforeend',`<div class="fin"><div style="font-size:54px" class="pop">🎉</div><h3>Campaign complete.</h3><div class="muted" style="font-size:15px">From sheet to the SharePoint folder, tracked at every step.</div><div class="tl">${['owner','yousef','designer','yousef','mgmt','designer'].map((k,i)=>`${i?'<span class="arrow">→</span>':''}<div class="av pop" style="background:${ROLES[k].c};animation-delay:${300+i*120}ms">${ROLES[k].i}</div>`).join('')}</div></div>`);
   confetti();
   a.done('That’s the whole flow. Press <b>Start over</b> to try again.');
  }}
