@@ -218,7 +218,7 @@ tr.x td:last-child{text-decoration:none}
 .bigok path{fill:none;stroke:#34c759;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .55s var(--ease) forwards}
 .bigok span{font-size:14px;font-weight:400;color:var(--mut)}
 /* toast */
-.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:18;background:rgba(29,29,31,.92);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;white-space:nowrap;animation:toastIn .45s var(--ease) both;backdrop-filter:blur(10px)}
+.toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:18;background:rgba(29,29,31,.92);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;white-space:nowrap;animation:toastIn .45s var(--ease) both;backdrop-filter:blur(10px)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 /* intro + finale */
 .intro{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:34px}
@@ -262,6 +262,27 @@ tr.x td:last-child{text-decoration:none}
 .mi .muted{font-size:12px}
 .brand img{height:24px;display:block}
 .brand .sep{width:1px;height:20px;background:rgba(0,0,0,.15);margin:0 4px}
+.rej{margin-top:18px;border-radius:14px;background:#fff5f4;box-shadow:0 0 0 1px #ffd1cc;padding:14px 16px}
+.rjh{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#b42318;margin-bottom:10px}
+.rx{width:20px;height:20px;border-radius:50%;background:#ff3b30;color:#fff;display:grid;place-items:center;font-size:11px}
+.rjf{display:flex;gap:12px;align-items:center;background:#fff;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.ficon.sm{width:36px;height:36px;font-size:14px;border-radius:8px}
+.rjt{color:#b42318;font-size:12.5px;margin-top:2px}
+.maphd{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 34px 6px 31px}
+.frow{padding:7px 10px!important;font-size:13.5px}
+.frow .lyr{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mut);background:#f2f2f7;border-radius:5px;padding:1px 6px}
+.frow .mt{color:#c7c7cc}
+.frow b{font-weight:500;margin-left:auto}
+.frow .okm{color:#34c759;font-weight:700}
+.rl{padding:5px 12px 5px 31px!important;font-size:12.5px!important}
+.rl .sw{transform:scale(.85)}
+.chips{display:flex;gap:6px}
+.pc{border:0;font:inherit;font-size:12px;border-radius:999px;padding:4px 11px;background:#f2f2f7;color:var(--ink);cursor:pointer}
+.pc.on{background:var(--ink);color:#fff}
+.fb.rt b{left:auto;right:-2px}
+.fb b{font-size:9.5px!important}
+.role{font-size:14px!important;padding:6px 16px 6px 6px!important}
+.role .av{width:32px;height:32px;font-size:14px}
 </style>
 </head>
 <body>
@@ -327,41 +348,45 @@ const S=[
   a.done('Press <b>Start the tour</b>, or use the → key');
  }},
 {role:'owner',title:'Upload a template.',sub:'The Carrefour team uploads the Illustrator master once. The system checks it before anyone builds from it.',
- bul:['Accepts .ai files, or PDFs saved with Illustrator editing data','Outlined text or missing data is rejected with the exact reason','Every field is detected automatically'],
+ bul:['Accepts .ai files, or PDFs saved with Illustrator editing data','Outlined text or missing data is rejected with the exact reason','Layers named like the sheet columns are matched automatically'],
  async run(st,a){
   st.innerHTML=webWin('offers.app/templates',`<div class="h2">Templates</div><div class="muted">Upload the master file for a campaign type.</div>
   <div class="drop" id="drop"><div class="dicon">↑</div><div><b>Drop an Illustrator file here</b><div class="muted" style="margin-top:3px">.ai, or PDF with editing data</div></div><button class="btn sm" id="choose">Choose file</button></div><div id="res"></div>`);
   await a.click('#choose','Click <b>Choose file</b>');
   $('#drop').outerHTML=`<div class="file pop"><div class="ficon">Ai</div><div style="flex:1"><b>template header 3 days.ai</b><div class="muted">2.4 MB · Actspot</div><div class="pbar"><div id="upb"></div></div></div></div>`;
   await a.wait(60);$('#upb').style.width='100%';await a.wait(1000);
-  const C=['Illustrator editing data found','All text is live, nothing outlined','Fonts: MAFWallop · KanunAR','5 fields detected automatically'];
-  $('#res').innerHTML=`<div class="checks">${C.map((c,i)=>`<div class="ck" id="ck${i}"><span class="tick"></span>${c}</div>`).join('')}</div><div class="reject a" style="animation-delay:1.8s">ⓘ A file with outlined Arabic text would stop here, with the reason shown.</div>`;
+  const C=['Illustrator editing data found','All text is live, nothing outlined','Fonts: MAFWallop · KanunAR','7 layers matched to sheet columns'];
+  $('#res').innerHTML=`<div class="checks">${C.map((c,i)=>`<div class="ck" id="ck${i}"><span class="tick"></span>${c}</div>`).join('')}</div><div class="rej a" style="animation-delay:1.9s"><div class="rjh"><span class="rx">✕</span>If the file is not clean, it stops here. Example:</div><div class="rjf"><div class="ficon sm">Ai</div><div><b>branddiscount 3days.ai</b><div class="rjt">Rejected · the Arabic text “على منتجات اكس سيل” is outlined. Save it again with live text.</div></div></div></div>`;
   for(let i=0;i<C.length;i++){await a.wait(380);$('#ck'+i).classList.add('on')}
   a.done();
  }},
-{role:'owner',title:'Set the rules.',sub:'Each field gets its sheet column and its design rules. The plugin enforces them later.',
- bul:['Fonts and sizes known by name','Lock a field, or leave it free for the designer','2 cm safe margin on the sides and bottom'],
+{role:'owner',title:'Set the rules.',sub:'Each layer in the Illustrator file is named exactly like its column in the sheet, so the system matches them on its own. Then each field gets its design rules.',
+ bul:['Layer “Sale Price” in Illustrator = column “Sale Price” in the sheet','Rules are switches, not code: the plugin turns them into Illustrator actions','Try a longer price and watch the group stay centred'],
  async run(st,a){
-  const F=[['date','Date','Date EN / AR','#0a84ff',2.55,1.1,.5,.5],['price','New price','Sale Price','#ff3b30',3.75,3,2,2],['old','Old price','Reg. Price','#5e5ce6',6.8,1.45,3.2,3.2],['img','Product image','Product Image','#34c759',8.35,4.7,1.4,1.4],['name','Product name','Marketing-Desc','#af52de',13.1,.95,.5,.5]];
+  const F=[['den','Date EN','#0a84ff','.pdt span:first-child'],['dar','Date AR','#0a84ff','.pdt span:last-child'],['price','Sale Price','#ff3b30','.pp'],['old','Reg. Price','#5e5ce6','.po'],['img','Product Image','#34c759','.pi'],['nen','Marketing-Desc EN','#af52de','.pn span:first-child'],['nar','Marketing-Desc AR','#af52de','.pn span:last-child']];
   const ph={id:'t',en:'Product name',ar:'اسم المنتج',price:'00.00',old:'000',img:'🖼️'};
-  const k=23;
-  st.innerHTML=webWin('offers.app/templates/3-days',`<div class="h2">3 Days Price Drop</div><div class="muted">v1 · draft</div>
-  <div class="te"><div class="tv">${poster(ph,{fs:k+'px',pid:'tp'})}${F.map(f=>`<div class="fb" id="fb-${f[0]}" style="border-color:${f[3]}"><b style="background:${f[3]}">${f[1]}</b></div>`).join('')}</div>
-  <div><div class="muted" style="margin:2px 0 8px 12px">Fields</div>${F.map(f=>`<div class="frow" id="fr-${f[0]}"><i class="fd" style="background:${f[3]}"></i><b style="font-weight:500">${f[1]}</b><span class="fc">${f[2]}</span></div>${f[0]==='price'?`<div class="rules" id="rules">
+  st.innerHTML=webWin('offers.app/templates/3-days',`<div class="h2">3 Days Price Drop</div><div class="muted">v1 · draft · Actspot tab</div>
+  <div class="te"><div class="tv">${poster(ph,{fs:'23px',pid:'tp'})}${F.map(f=>`<div class="fb ${/AR$/.test(f[1])?'rt':''}" id="fb-${f[0]}" style="border-color:${f[2]}"><b style="background:${f[2]}">${f[1]}</b></div>`).join('')}</div>
+  <div><div class="maphd"><span>Illustrator layer</span><span>Sheet column</span></div>${F.map(f=>`<div class="frow" id="fr-${f[0]}"><i class="fd" style="background:${f[2]}"></i><span class="lyr">${f[1]}</span><span class="mt">→</span><b>${f[1]}</b><span class="okm">✓</span></div>${f[0]==='price'?`<div class="rules" id="rules">
    <div class="rl">Font<span class="val">MAFWallop SemiBold · 162 pt</span></div>
-   <div class="rl">Lock position<i class="sw"></i></div>
    <div class="rl">Decimals smaller and raised<i class="sw"></i></div>
-   <div class="rl">Currency beside the number<i class="sw"></i></div>
-   <div class="rl">Center the price group<i class="sw"></i></div>
-   <div class="rl">Old price strike fits the number<i class="sw"></i></div></div>`:''}`).join('')}
-  <div style="margin:18px 0 0 12px"><button class="btn sm" id="save" disabled>Save template</button></div></div></div>`);
-  const SEL={date:'.pdt',price:'.pp',old:'.po',img:'.pi',name:'.pn'};const tvr=$('.tv').getBoundingClientRect();
-  for(const f of F){const r=$('#tp '+SEL[f[0]]).getBoundingClientRect(),b=$('#fb-'+f[0]);const x=f[0]==='price'||f[0]==='old'?r.width*.22:6;
-   Object.assign(b.style,{top:(r.top-tvr.top-3)+'px',height:(r.height+6)+'px',left:(r.left-tvr.left+x)+'px',width:(r.width-2*x)+'px'})}
-  for(const f of F){await a.wait(260);$('#fb-'+f[0]).classList.add('on')}
-  await a.click('#fr-price','Click <b>New price</b> to see its rules');
+   <div class="rl">Dirham sign before the number<i class="sw"></i></div>
+   <div class="rl">Group price parts and centre on artboard<i class="sw"></i></div>
+   <div class="rl">Old price strike fits its number<i class="sw"></i></div>
+   <div class="rl">Try a price<span class="chips"><button class="pc" data-v="9.99">9.99</button><button class="pc" id="pc2" data-v="1299">1299</button><button class="pc" data-v="49.99">49.99</button></span></div></div>`:''}`).join('')}
+  <div style="margin:14px 0 0 10px"><button class="btn sm" id="save" disabled>Save template</button></div></div></div>`);
+  const place=()=>{const tvr=$('.tv').getBoundingClientRect();for(const f of F){const r=$('#tp '+f[3]).getBoundingClientRect(),b=$('#fb-'+f[0]);const x=f[0]==='img'?6:-3;
+   Object.assign(b.style,{top:(r.top-tvr.top-3)+'px',height:(r.height+6)+'px',left:(r.left-tvr.left+x)+'px',width:(r.width-2*x)+'px'})}};
+  place();
+  for(const f of F){await a.wait(200);$('#fb-'+f[0]).classList.add('on')}
+  await a.click('#fr-price','Click <b>Sale Price</b> to see its rules');
   $('#fr-price').classList.add('act');$('#rules').classList.add('open');
+  const setP=v=>{const [i,d]=v.split('.');const pp=$('#tp .pp');pp.querySelector('.pv').textContent=i;pp.querySelector('sup')?.remove();if(d)pp.insertAdjacentHTML('beforeend',`<sup>.${d}</sup>`);$('#tp .po span').textContent=d?'15':'1599';place();document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.v===v))};
+  document.querySelectorAll('.pc').forEach(c=>c.onclick=()=>setP(c.dataset.v));
   await a.wait(700);
+  await a.click('#pc2','Try a longer price: click <b>1299</b>');
+  setP('1299');toast('Same rules in Illustrator: the group re-centres itself');
+  await a.wait(900);
   await a.click('#save','Click <b>Save template</b>');
   $('#save').textContent='Saved ✓';$('#save').classList.add('green');toast('Template saved · v1');
   a.done();
