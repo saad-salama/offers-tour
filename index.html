@@ -568,9 +568,7 @@ const S=[
    <div class="spr"><span>📄 27 Nov - Al Warqa First Week Pr….pdf</span><span>Pascale Said</span><span>Nov 25</span></div></div></div>`);
   await a.wait(2600);$('#e3').classList.add('on');$('#ctag').textContent='Done';
   await a.wait(900);
-  st.insertAdjacentHTML('beforeend',`<div class="fin"><div style="font-size:54px" class="pop">🎉</div><h3>Campaign complete.</h3><div class="muted" style="font-size:15px">From sheet to the SharePoint folder, tracked at every step.</div><div class="tl">${['owner','yousef','designer','yousef','mgmt','designer'].map((k,i)=>`${i?'<span class="arrow">→</span>':''}<div class="av pop" style="background:${ROLES[k].c};animation-delay:${300+i*120}ms">${ROLES[k].i}</div>`).join('')}</div></div>`);
-  confetti();
-  a.done('That’s the whole flow. Press <b>Start over</b> to try again.');
+  a.done();
  }}
 ];
 
