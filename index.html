@@ -294,6 +294,8 @@ tr.x td:last-child{text-decoration:none}
 .spr.hd{color:var(--mut);font-size:11.5px;border-top:0}
 .spr.new{animation:newrow 2.2s .5s var(--ease) both;border-radius:8px}
 @keyframes newrow{0%{opacity:0;transform:translateY(-8px);background:#e8f8ee}30%{opacity:1;transform:none;background:#e8f8ee}100%{background:#f3fbf5}}
+.spot{position:fixed;z-index:49;pointer-events:none;border-radius:12px;box-shadow:0 0 0 200vmax rgba(0,0,0,.5);opacity:0;transition:opacity .35s var(--ease),left .45s var(--ease),top .45s var(--ease),width .45s var(--ease),height .45s var(--ease)}
+.spot.show{opacity:1}
 </style>
 </head>
 <body>
@@ -302,7 +304,7 @@ tr.x td:last-child{text-decoration:none}
  <div class="prog" id="prog"></div>
  <div class="restart"><button class="link" id="restart">Restart</button></div>
 </div>
-<div class="tip" id="tip"></div><div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.6-6.9L4 20z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+<div class="spot" id="spot"></div><div class="tip" id="tip"></div><div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.6-6.9L4 20z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 <div class="wrap">
  <section id="story"></section>
  <section class="stage" id="stage"></section>
@@ -585,12 +587,13 @@ function point(el,h){ptEl=el;clickNo++;const tip=$('#tip'),cu=$('#cur');
   tip.style.left=x+'px';tip.style.top=(above?r.top-th-14:r.bottom+14)+'px';
   tip.classList.toggle('above',above);tip.classList.toggle('below',!above);
   tip.style.setProperty('--ax',(r.left+r.width/2-x)+'px');
+  const sp=$('#spot'),pad=6,br=parseFloat(getComputedStyle(el).borderRadius)||8;Object.assign(sp.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+2*pad)+'px',height:(r.height+2*pad)+'px',borderRadius:Math.min(br+pad,r.height/2+pad)+'px'});sp.classList.add('show');
   const cx=r.left+Math.min(r.width*.6,r.width/2+20),cy=r.top+Math.min(r.height*.65,r.height/2+12);
   if(Math.abs(parseFloat(cu.style.left)-cx)>2||Math.abs(parseFloat(cu.style.top)-cy)>2){cu.style.left=cx+'px';cu.style.top=cy+'px'}
   ptRaf=requestAnimationFrame(loop)};
  loop();
 }
-function unpoint(){ptEl=null;cancelAnimationFrame(ptRaf);$('#tip').className='tip';$('#cur').classList.remove('tap')}
+function unpoint(){ptEl=null;cancelAnimationFrame(ptRaf);$('#spot').classList.remove('show');$('#tip').className='tip';$('#cur').classList.remove('tap')}
 /* ---------- engine ---------- */
 let cur=0,token=0;
 class Cancel{}
