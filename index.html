@@ -314,8 +314,8 @@ const $=s=>document.querySelector(s);
 const ROLES={
  intro:{n:'Offers',s:'Sheet to shelf',c:'#1d1d1f',i:'O'},
  owner:{n:'Template Owner',s:'Carrefour team',c:'#0071e3',i:'T'},
- yousef:{n:'Yousef',s:'Design manager',c:'#ff9500',i:'Y'},
- designer:{n:'Saad',s:'Designer · Illustrator',c:'#af52de',i:'S'},
+ yousef:{n:'Design Manager',s:'Assigns and reviews',c:'#ff9500',i:'DM'},
+ designer:{n:'Designer',s:'Illustrator plugin',c:'#af52de',i:'D'},
  mgmt:{n:'Management',s:'Review link',c:'#34c759',i:'M'}};
 const D={en:'24 to 27 November',ar:'24 الى 27 نوفمبر'};
 const IT=[
@@ -342,7 +342,7 @@ function poster(it,o={}){
  ${o.dot?`<i class="pdot ${o.dot===true?'':o.dot}"></i>`:''}${o.pin?'<i class="pin"></i><i class="pinn">1</i>':''}</div>`;
 }
 const webWin=(url,body)=>`<div class="win a"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">${url}</span></div><div class="body" id="wb">${body}</div></div>`;
-const aiWin=(cv,panel,title='3 Days Campaign 11.ai @ 66%')=>`<div class="win dark a"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="wt">${title}</span></div><div class="aib"><div class="cv" id="cv">${cv}</div><div class="pl"><div class="plh"><span>Offers</span><span>Saad ▾</span></div><div class="plb" id="plb">${panel}</div></div></div></div>`;
+const aiWin=(cv,panel,title='3 Days Campaign 11.ai @ 66%')=>`<div class="win dark a"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="wt">${title}</span></div><div class="aib"><div class="cv" id="cv">${cv}</div><div class="pl"><div class="plh"><span>Offers</span><span>Designer ▾</span></div><div class="plb" id="plb">${panel}</div></div></div></div>`;
 const camp=(tag,btn='')=>`<div class="cmp"><div class="r1"><b>11 · 3 Days Campaign</b><span class="tag" id="ctag">${tag}</span></div><div class="m">5 products · due 22 Nov</div>${btn}</div>`;
 const abRow=(it,o={})=>`<div class="abr" id="r${it.id}" style="animation-delay:${o.delay||0}ms"><i class="d ${o.d||''}"></i><div class="nm"><div>${it.en}</div>${o.sub||''}</div>${o.btn||''}</div>`;
 const abList=(list,fn=()=>({}))=>`<div class="abl">Artboards · ${list.length}</div><div id="abs">${list.map(i=>abRow(i,fn(i))).join('')}</div>`;
@@ -423,15 +423,15 @@ const S=[
   const rows=[...IT.map(i=>[i.no,i.en,i.price+' / '+i.old,i.img?'<span class="chip ok">Ready</span>':'<span class="chip wa">No image</span>','']),['2313361','Tefal Frypan 28cm','89 / 69','<span class="chip er">New price above old · excluded</span>','x']];
   $('#tbl').innerHTML=`<table><tr><th>Item No.</th><th>Product</th><th>New / Old</th><th>Check</th></tr>${rows.map((r,i)=>`<tr class="a ${r[4]}" style="animation-delay:${i*70}ms"><td class="num">${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>`;
   await a.wait(700);
-  $('#more').innerHTML=`<div class="fgrid a" style="grid-template-columns:1fr 1.4fr 1.4fr;margin-top:16px"><div class="fld"><label>Deadline</label><div class="inp">22 Nov</div></div><div class="fld"><label>Production folder · SharePoint link</label><div class="inp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🔗 Spotlight Files / 2026 / Tactics / Nov / Al Warqa</div></div><div class="fld"><label>Review deck</label><div class="inp">Review / 11.pptx</div></div></div><div style="margin-top:18px"><button class="btn" id="send">Send to Yousef</button></div>`;
-  await a.click('#send','Click <b>Send to Yousef</b>');
-  $('#send').textContent='Sending…';await a.wait(700);$('#send').textContent='Sent to Yousef ✓';$('#send').classList.add('green');
+  $('#more').innerHTML=`<div class="fgrid a" style="grid-template-columns:1fr 1.4fr 1.4fr;margin-top:16px"><div class="fld"><label>Deadline</label><div class="inp">22 Nov</div></div><div class="fld"><label>Production folder · SharePoint link</label><div class="inp" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🔗 Spotlight Files / 2026 / Tactics / Nov / Al Warqa</div></div><div class="fld"><label>Review deck</label><div class="inp">Review / 11.pptx</div></div></div><div style="margin-top:18px"><button class="btn" id="send">Send to Design Manager</button></div>`;
+  await a.click('#send','Click <b>Send to Design Manager</b>');
+  $('#send').textContent='Sending…';await a.wait(700);$('#send').textContent='Sent to Design Manager ✓';$('#send').classList.add('green');
   a.done();
  }},
-{role:'yousef',title:'Assign a designer.',sub:'Yousef is notified by email and in the app. He gives the whole campaign to one designer.',
+{role:'yousef',title:'Assign a designer.',sub:'The Design Manager is notified by email and in the app, and gives the whole campaign to one designer.',
  bul:['A campaign is never split between designers','Workload is visible at a glance','The designer is notified instantly'],
  async run(st,a){
-  const DS=[['Saad','#af52de',1,'1 active'],['Faten','#ff2d55',3,'3 active'],['Hassan','#5ac8fa',0,'Free'],['Yousef','#ff9500',2,'2 active']];
+  const DS=[['Designer 1','#af52de',1,'1 active'],['Designer 2','#ff2d55',3,'3 active'],['Designer 3','#5ac8fa',0,'Free'],['Designer 4','#ff9500',2,'2 active']];
   st.innerHTML=webWin('offers.app/inbox',`<div class="h2">Inbox</div><div class="muted">1 new campaign</div><div id="cc"></div>`);
   await a.wait(500);notif('Offers','<b>New campaign:</b> 3 Days Campaign · 24 to 27 Nov · 5 products · due 22 Nov');
   await a.wait(1600);
@@ -440,13 +440,13 @@ const S=[
   <div class="dgrid">${DS.map((d,i)=>`<div class="dc a" id="dc${i}" style="animation-delay:${200+i*70}ms"><div class="av" style="background:${d[1]}">${d[0][0]}</div><div><b>${d[0]}</b><div class="muted">${d[3]}</div><div class="load"><i style="width:${d[2]*30}%"></i></div></div></div>`).join('')}</div>
   <div style="margin-top:20px"><button class="btn" id="asg" disabled>Assign</button></div>`;
   $('#nf').classList.add('gone');
-  await a.click('#dc0','Pick <b>Saad</b>');
-  $('#dc0').classList.add('on');$('#asg').textContent='Assign to Saad';
-  await a.click('#asg','Click <b>Assign to Saad</b>');
-  $('#asg').textContent='Assigned ✓';$('#asg').classList.add('green');toast('Saad notified by email and in the plugin');
+  await a.click('#dc0','Pick <b>Designer 1</b>');
+  $('#dc0').classList.add('on');$('#asg').textContent='Assign to Designer 1';
+  await a.click('#asg','Click <b>Assign to Designer 1</b>');
+  $('#asg').textContent='Assigned ✓';$('#asg').classList.add('green');toast('Designer notified by email and in the plugin');
   a.done();
  }},
-{role:'designer',title:'Receive and build.',sub:'Saad opens a new document and presses Receive. Every artboard builds itself from the sheet and the template.',
+{role:'designer',title:'Receive and build.',sub:'The designer opens a new document and presses Receive. Every artboard builds itself from the sheet and the template.',
  bul:['One Illustrator file per campaign','Prices, names, dates and images placed by the rules','The file remembers its campaign'],
  async run(st,a){
   st.innerHTML=aiWin(`<div class="empty"><div class="ab0"></div>Untitled-1 · ⌘N</div>`,`${camp('New','<button class="pbtn" id="rcv">Receive</button><div class="pp2" id="pp" style="display:none"><div></div></div>')}<div id="list"></div>`,'Untitled-1 @ 66%');
@@ -458,7 +458,7 @@ const S=[
   await a.wait(300);toast('5 artboards built in 3 seconds');
   a.done();
  }},
-{role:'designer',title:'The sheet changed? It knows.',sub:'Someone at Carrefour edits a price while Saad is working. The plugin flags the exact artboard.',
+{role:'designer',title:'The sheet changed? It knows.',sub:'Someone at Carrefour edits a price while the designer is working. The plugin flags the exact artboard.',
  bul:['A red dot means the artboard no longer matches the sheet','Old value and new value, side by side','One click updates it, or Run updates everything'],
  async run(st,a){
   const L=items();
@@ -479,7 +479,7 @@ const S=[
   toast('Artboard matches the sheet again');
   a.done();
  }},
-{role:'designer',title:'Check, then send.',sub:'One image is missing. Saad uploads it once and it goes to the image bank for next time. Then a pre-flight check runs before review.',
+{role:'designer',title:'Check, then send.',sub:'One image is missing. The designer uploads it once and it goes to the image bank for next time. Then a pre-flight check runs before review.',
  bul:['Images are matched by Item No. automatically','Missing images are flagged, never silently skipped','Nothing reaches review without the check'],
  async run(st,a){
   const L=items(AFTER_SHEET);
@@ -493,15 +493,15 @@ const S=[
   const C=['5 of 5 artboards match the sheet','5 of 5 images placed','Fonts and sizes follow the rules','2 cm safe margins respected','Artboard previews uploaded'];
   st.insertAdjacentHTML('beforeend',`<div class="modal"><div class="sheetm"><div class="h2" style="font-size:19px">Pre-flight check</div><div class="muted">3 Days Campaign · 5 artboards</div><div class="checks" style="margin-top:14px">${C.map((c,i)=>`<div class="ck" id="pf${i}"><span class="tick"></span>${c}</div>`).join('')}</div><div id="pfdone"></div></div></div>`);
   for(let i=0;i<C.length;i++){await a.wait(380);$('#pf'+i).classList.add('on')}
-  await a.wait(300);$('#pfdone').innerHTML='<div class="found pop" style="margin-top:14px">✓ Sent to Yousef for review</div>';
+  await a.wait(300);$('#pfdone').innerHTML='<div class="found pop" style="margin-top:14px">✓ Sent to the Design Manager for review</div>';
   $('#ctag').textContent='In review';
   a.done();
  }},
-{role:'yousef',title:'Review, artboard by artboard.',sub:'Yousef sees every design in the browser. A note is pinned to the exact artboard it is about.',
+{role:'yousef',title:'Review, artboard by artboard.',sub:'The Design Manager sees every design in the browser. A note is pinned to the exact artboard it is about.',
  bul:['Notes are pinned on the design itself','Any note sends the campaign back to the designer','No more screenshots over WhatsApp'],
  async run(st,a){
   const L=items(AFTER_IMG);
-  st.innerHTML=webWin('offers.app/review/11',`<div class="h2">3 Days Campaign · 24 to 27 Nov</div><div class="muted">From Saad · 5 artboards · click a design to leave a note</div>
+  st.innerHTML=webWin('offers.app/review/11',`<div class="h2">3 Days Campaign · 24 to 27 Nov</div><div class="muted">From the designer · 5 artboards · click a design to leave a note</div>
   <div class="rgrid">${L.map((i,k)=>poster(i,{fs:'12.4px',pid:'v'+i.id,cls:'a',delay:k*80})).join('')}</div><div id="nb"></div>
   <div class="actions"><span class="muted" id="ncount">No notes yet</span><button class="btn red" id="back" disabled>Return to designer</button><button class="btn green" id="ok">Approve</button></div>`);
   await a.click('#vb','Click the <b>Bergner</b> design to leave a note');
@@ -510,27 +510,27 @@ const S=[
   await a.typeText('#tt','Make the product image a little bigger.',38);
   $('#tt').classList.remove('caret');$('#ncount').textContent='1 note';$('#ok').disabled=true;
   await a.click('#back','Click <b>Return to designer</b>');
-  $('#back').textContent='Returned to Saad ✓';toast('Saad sees the note on the artboard');
+  $('#back').textContent='Returned to designer ✓';toast('The designer sees the note on the artboard');
   a.done();
  }},
-{role:'designer',title:'Fix the note.',sub:'The note appears in the plugin, next to the right artboard. Saad fixes it and sends again.',
+{role:'designer',title:'Fix the note.',sub:'The note appears in the plugin, next to the right artboard. The designer fixes it and sends again.',
  bul:['Notes show beside the artboard they belong to','Resolved notes are tracked','Resending runs the check again'],
  async run(st,a){
   const L=items(AFTER_IMG);
-  st.innerHTML=aiWin(canvas(L,i=>i.id==='b'?{pin:true}:{}),camp('Changes','<button class="pbtn" id="rs" disabled>Send for review</button>')+abList(L,i=>i.id==='b'?{d:'r',sub:'<small class="o">💬 Yousef: Make the product image a little bigger.</small>'}:{}));
+  st.innerHTML=aiWin(canvas(L,i=>i.id==='b'?{pin:true}:{}),camp('Changes','<button class="pbtn" id="rs" disabled>Send for review</button>')+abList(L,i=>i.id==='b'?{d:'r',sub:'<small class="o">💬 Design Manager: Make the product image a little bigger.</small>'}:{}));
   await a.click('#pb .e','Click the <b>pan image</b> to make it bigger');
   $('#pb').classList.add('big');$('#pb .pin').remove();$('#pb .pinn').remove();
   await a.wait(500);
   $('#rb').outerHTML=abRow(L[0],{sub:'<small class="g">✓ Note resolved</small>'});
   await a.click('#rs','Click <b>Send for review</b>');
-  $('#rs').textContent='Sent ✓';$('#ctag').textContent='In review';toast('Pre-flight passed · back with Yousef');
+  $('#rs').textContent='Sent ✓';$('#ctag').textContent='In review';toast('Pre-flight passed · back with the Design Manager');
   a.done();
  }},
-{role:'yousef',title:'Approve and share.',sub:'All clear. Yousef sends a review link to management. No account, no app to install.',
- bul:['One private link per campaign','Management can approve or request changes','Their changes come back through Yousef'],
+{role:'yousef',title:'Approve and share.',sub:'All clear. The Design Manager sends a review link to management. No account, no app to install.',
+ bul:['One private link per campaign','Management can approve or request changes','Their changes come back through the Design Manager'],
  async run(st,a){
   const L=items(AFTER_IMG);
-  st.innerHTML=webWin('offers.app/review/11',`<div class="h2">3 Days Campaign · 24 to 27 Nov</div><div class="muted">From Saad · 5 artboards · round 2</div>
+  st.innerHTML=webWin('offers.app/review/11',`<div class="h2">3 Days Campaign · 24 to 27 Nov</div><div class="muted">From the designer · 5 artboards · round 2</div>
   <div class="rgrid">${L.map((i,k)=>poster(i,{fs:'12.4px',pid:'v'+i.id,big:i.id==='b',cls:'a',delay:k*80})).join('')}</div>
   <div class="actions"><span class="muted">1 note resolved</span><button class="btn green" id="ok">Approve and send to management</button></div>`);
   await a.click('#ok','Click <b>Approve and send to management</b>');
@@ -541,17 +541,17 @@ const S=[
   a.done();
  }},
 {role:'mgmt',title:'Management signs off.',sub:'Management opens the link on any device and sees the final designs, ready to approve.',
- bul:['Approve sends it straight to production','Request changes goes to Yousef, then the designer','Every decision is logged'],
+ bul:['Approve sends it straight to production','Request changes goes to the Design Manager, then the designer','Every decision is logged'],
  async run(st,a){
   const L=items(AFTER_IMG);
-  st.innerHTML=webWin('offers.app/r/a8f3c1',`<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="muted">Shared by Yousef · Carrefour UAE</div><div class="h2" style="margin-top:4px">3 Days Campaign · 24 to 27 Nov</div></div><span class="chip wa">Awaiting your approval</span></div>
+  st.innerHTML=webWin('offers.app/r/a8f3c1',`<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="muted">Shared by the Design Manager · Carrefour UAE</div><div class="h2" style="margin-top:4px">3 Days Campaign · 24 to 27 Nov</div></div><span class="chip wa">Awaiting your approval</span></div>
   <div class="rgrid">${L.map((i,k)=>poster(i,{fs:'12.4px',pid:'m'+i.id,big:i.id==='b',cls:'a',delay:k*80})).join('')}</div>
   <div class="actions"><span class="muted">5 designs · 3 Days Price Drop</span><button class="btn sec">Request changes</button><button class="btn green" id="ap">Approve</button></div>`);
   await a.click('#ap','Click <b>Approve</b>');
-  $('#wb').insertAdjacentHTML('beforeend',`<div class="bigok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>Approved<span>Yousef and Saad have been notified</span></div>`);
+  $('#wb').insertAdjacentHTML('beforeend',`<div class="bigok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>Approved<span>The Design Manager and designer have been notified</span></div>`);
   a.done();
  }},
-{role:'designer',title:'Into production.',sub:'Saad exports the print PDF. It goes straight into the SharePoint folder from the campaign link, using his own SharePoint access.',
+{role:'designer',title:'Into production.',sub:'The designer exports the print PDF. It goes straight into the SharePoint folder from the campaign link, using their own SharePoint access.',
  bul:['Uploads only to the folder in the campaign’s link, nowhere else','Uses the designer’s own Majid Al Futtaim SharePoint access','One clear file name, every time'],
  async run(st,a){
   const L=items(AFTER_IMG);const FN='2026-11-24_AlWarqa_3Days_Camp11.pdf';
@@ -560,14 +560,14 @@ const S=[
   await a.wait(1400);$('#nf').classList.add('gone');
   await a.click('#ex','Click <b>Export PDF and upload</b>');
   $('#ex').disabled=true;
-  const C=['PDF exported · 5 pages','Signed in as Saad · Majid Al Futtaim','Uploaded to Al Warqa folder','Campaign archived'];
+  const C=['PDF exported · 5 pages','Signed in with the designer’s SharePoint account','Uploaded to Al Warqa folder','Campaign archived'];
   $('#s2').innerHTML=C.map((c,i)=>`<div class="ck" id="e${i}"><span class="tick"></span>${c}</div>`).join('');
   for(let i=0;i<3;i++){await a.wait(650);$('#e'+i).classList.add('on')}
   st.insertAdjacentHTML('beforeend',`<div class="spw"><div class="bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">majidalfuttaim.sharepoint.com</span></div><div class="spb"><div class="sphd"><span class="mw">MW</span>MARCOM - HM &amp; SM Offline</div><div class="crumb">Spotlight Files › 2026 › Tactics › Nov › <b>Al Warqa</b></div>
    <div class="spr hd"><span>Name</span><span>Modified by</span><span>Modified</span></div>
-   <div class="spr new"><span>📄 <b>${FN}</b></span><span>Saad</span><span>Just now</span></div>
-   <div class="spr"><span>📄 DEAL__CG_04_10_DEC_.pdf</span><span>designer02</span><span>Tuesday</span></div>
-   <div class="spr"><span>📄 27 Nov - Al Warqa First Week Pr….pdf</span><span>Pascale Said</span><span>Nov 25</span></div></div></div>`);
+   <div class="spr new"><span>📄 <b>${FN}</b></span><span>Designer</span><span>Just now</span></div>
+   <div class="spr"><span>📄 2026-11-20_AlWarqa_Deal_Camp09.pdf</span><span>Designer</span><span>Tuesday</span></div>
+   <div class="spr"><span>📄 2026-11-17_AlWarqa_3Days_Camp08.pdf</span><span>Designer</span><span>Nov 25</span></div></div></div>`);
   await a.wait(2600);$('#e3').classList.add('on');$('#ctag').textContent='Done';
   await a.wait(900);
   a.done();
