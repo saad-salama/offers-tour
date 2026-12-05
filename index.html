@@ -386,8 +386,8 @@ const S=[
  bul:['Accepts .ai files, or PDFs saved with Illustrator editing data','Outlined text or missing data is rejected with the exact reason','Layers named like the sheet columns are matched automatically'],
  async run(st,a){
   st.innerHTML=webWin('offers.app/templates',`<div class="h2">Templates</div><div class="muted">Upload the master file for a campaign type.</div>
-  <div class="drop" id="drop"><div class="dicon">↑</div><div><b>Drop an Illustrator file here</b><div class="muted" style="margin-top:3px">.ai, or PDF with editing data</div></div><button class="btn sm" id="choose">Choose file</button></div><div id="res"></div>`);
-  await a.click('#choose','Click <b>Choose file</b>');
+  <div class="drop" id="drop"><div class="dicon">↑</div><div><b>Drop an Illustrator file here</b><div class="muted" style="margin-top:3px">.ai, or PDF with editing data</div></div><button class="btn sm" id="choose">Upload</button></div><div id="res"></div>`);
+  await a.click('#choose','Click <b>Upload</b>');
   $('#drop').outerHTML=`<div class="file pop"><div class="ficon">Ai</div><div style="flex:1"><b>template header 3 days.ai</b><div class="muted">2.4 MB · Actspot</div><div class="pbar"><div id="upb"></div></div></div></div>`;
   await a.wait(60);$('#upb').style.width='100%';await a.wait(1000);
   const C=['Illustrator editing data found','All text is live, nothing outlined','Fonts: MAFWallop · KanunAR','7 layers matched to sheet columns'];
