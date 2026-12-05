@@ -353,12 +353,34 @@ function confetti(){const s=$('#stage');const cols=['#ff3b30','#ff9500','#ffcc00
 
 /* ---------- scenes ---------- */
 const S=[
-{role:'intro',title:'From sheet to shelf, in one flow.',sub:'A guided tour of how a Carrefour in-store offer campaign moves through the system: four people, twelve steps.',
+{role:'intro',title:'From sheet to shelf, in one flow.',sub:'A guided tour of how a Carrefour in-store offer campaign moves through the system: four people, thirteen steps.',
  bul:['The sheet stays the single source of truth','Artboards build themselves in Illustrator','Every review happens inside the system'],
  async run(st,a){
   st.innerHTML=`<div class="intro"><div class="rcards">${['owner','yousef','designer','mgmt'].map((k,i)=>`${i?'<span class="arrow a" style="animation-delay:'+(i*160+80)+'ms">→</span>':''}<div class="rc pop" style="animation-delay:${i*160}ms"><div class="av" style="background:${ROLES[k].c}">${ROLES[k].i}</div><b>${ROLES[k].n}</b><span>${ROLES[k].s}</span></div>`).join('')}</div>
-  <div class="flow">${['Upload template','Set rules','New campaign','Assign','Build','Live sheet sync','Pre-flight check','Review','Fix','Approve','Management','Production'].map((t,i)=>`<span class="a" style="animation-delay:${700+i*60}ms">${t}</span>`).join('')}</div></div>`;
+  <div class="flow">${['Connect sheet','Upload template','Set rules','New campaign','Assign','Build','Live sheet sync','Pre-flight check','Review','Fix','Approve','Management','Production'].map((t,i)=>`<span class="a" style="animation-delay:${700+i*60}ms">${t}</span>`).join('')}</div></div>`;
   a.done('Press <b>Start the tour</b>, or use the → key');
+ }},
+{role:'owner',title:'Connect the sheet.',sub:'It starts with the Google Sheet the team already uses. Paste its link once, and the system reads every tab and column from it.',
+ bul:['Nothing to retype: the sheet stays the single source of truth','Every tab becomes a source for templates and campaigns','Columns are read by name, so the layers can match them later'],
+ async run(st,a){
+  const URL='docs.google.com/spreadsheets/d/1yRWtqR6Do…/edit';
+  st.innerHTML=webWin('offers.app/settings/sheet',`<div class="h2">Connect the sheet</div><div class="muted">Paste the link of the Google Sheet that holds the offers.</div>
+  <div class="fgrid" style="grid-template-columns:1fr auto;align-items:end;margin-top:16px"><div class="fld"><label>Google Sheet link</label><input class="inp" id="gsl" placeholder="https://docs.google.com/spreadsheets/…" readonly></div><button class="btn" id="conn" style="height:40px">Connect</button></div>
+  <div id="gsr"></div>`);
+  await a.click('#gsl','Click the field and <b>paste the sheet link</b>');
+  $('#gsl').focus();$('#gsl').value='https://'+URL;$('#gsl').style.boxShadow='0 0 0 3px rgba(0,113,227,.25)';toast('Link pasted');
+  await a.wait(600);
+  await a.click('#conn','Click <b>Connect</b>');
+  $('#conn').textContent='Connecting…';await a.wait(900);$('#conn').textContent='Connected ✓';$('#conn').classList.add('green');
+  const tabs=['Actspot','Brand Discount','SHARE Offers','3 Days Price Drop · 2 Oct','Upgrade Your Home · 29 Sep','BTS 2 · 18 Aug'];
+  const cols=['Item No.','Campaign','Marketing-Desc EN','Marketing-Desc AR','Product Image','Sale Price','Reg. Price','Date EN','Date AR','Deadline'];
+  $('#gsr').innerHTML=`<span class="found pop">✓ IN-STORE OFFERS v2 · ${tabs.length} tabs · read access only</span>
+  <div class="muted a" style="margin-top:16px;animation-delay:.2s">Tabs found</div><div class="a" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;animation-delay:.25s">${tabs.map((t,i)=>`<span class="chip ${i?'':'ok'}" style="background:${i?'#f2f2f7':''};font-size:12.5px;padding:4px 11px">${t}</span>`).join('')}</div>
+  <div class="muted a" style="margin-top:14px;animation-delay:.45s">Columns read from <b style="color:var(--ink)">Actspot</b></div><div class="checks" style="grid-template-columns:repeat(2,1fr);margin-top:6px">${cols.map((c,i)=>`<div class="ck" id="gc${i}"><span class="tick"></span>${c}</div>`).join('')}</div>`;
+  await a.wait(600);
+  for(let i=0;i<cols.length;i++){await a.wait(160);$('#gc'+i).classList.add('on')}
+  toast('Sheet connected · next, the template');
+  a.done();
  }},
 {role:'owner',title:'Upload a template.',sub:'The Carrefour team uploads the Illustrator master once. The system checks it before anyone builds from it.',
  bul:['Accepts .ai files, or PDFs saved with Illustrator editing data','Outlined text or missing data is rejected with the exact reason','Layers named like the sheet columns are matched automatically'],
